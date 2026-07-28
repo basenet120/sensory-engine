@@ -1,0 +1,34 @@
+# ===== SECRETS — never committed =====
+.env
+*.key
+*.pem
+
+# ===== Python venvs (recreated by setup.sh) =====
+.venv/
+.venv313/
+audio/.venv-audio/
+audio/.venv-torch/
+audio/.venv-chatterbox/
+audio/.venv-basicpitch/
+__pycache__/
+*.pyc
+
+# ===== Downloaded binaries & models (recreated by setup.d, size: GBs) =====
+bin/ffmpeg-full
+bin/ffprobe-full
+bin/mozcjpeg
+audio/assets/models/
+audio/assets/sf2/
+node-tools/node_modules/
+node-tools/package-lock.json
+
+# ===== Generated outputs & test artifacts (reproducible, large) =====
+assets/generated/
+assets/test/
+audio/assets/generated/
+audio/assets/test/
+previz/out/
+*.blend1
+
+# ===== OS noise =====
+.DS_Store

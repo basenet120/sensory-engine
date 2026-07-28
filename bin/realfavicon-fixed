@@ -1,0 +1,11 @@
+#!/bin/sh
+# realfavicon with svgdom pinned to 0.1.19 (newer svgdom's spec-strict
+# serializer crashes realfavicon 0.8.4 with "Invalid State Error" — on any
+# Node, not just 26). Uses the engine-owned install in node-tools/.
+# If missing: (cd ~/sensory-engine/node-tools && SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install)
+BIN="$HOME/sensory-engine/node-tools/node_modules/.bin/realfavicon"
+if [ ! -x "$BIN" ]; then
+  echo "realfavicon-fixed: not installed; run: cd \$HOME/sensory-engine/node-tools && SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install" >&2
+  exit 1
+fi
+exec "$BIN" "$@"

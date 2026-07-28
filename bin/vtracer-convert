@@ -1,0 +1,38 @@
+#!/bin/bash
+# vtracer-convert <in.png> <out.svg> [colormode]
+# Stable entrypoint for color vectorization. vtracer's PyO3 wheel segfaults on
+# Python 3.14 arm64, so it runs in the 3.13 sidecar venv (.venv313) — never
+# import vtracer from the main .venv.
+set -euo pipefail
+IN="${1:?usage: vtracer-convert <in> <out.svg> [colormode]}"
+OUT="${2:?usage: vtracer-convert <in> <out.svg> [colormode]}"
+MODE="${3:-color}"
+PY313="$HOME/sensory-engine/.venv313/bin/python"
+[ -x "$PY313" ] || { echo "vtracer-convert: .venv313 missing — run setup.d/25-vtracer313.sh" >&2; exit 1; }
+"$PY313" - "$IN" "$OUT" "$MODE" <<'PYEOF'
+import sys
+import vtracer
+vtracer.convert_image_to_svg_py(sys.argv[1], sys.argv[2], colormode=sys.argv[3])
+PYEOF
+# Validate + normalize with the main venv's python (3.13's xml stack is broken
+# on this OS: pyexpat needs an expat symbol /usr/lib/libexpat.1.dylib lacks).
+# vtracer emits width/height but NO viewBox — add one so the SVG scales.
+"$HOME/sensory-engine/.venv/bin/python" - "$OUT" <<'PYEOF'
+import re, sys
+import xml.etree.ElementTree as SET  # serialization only
+try:
+    import defusedxml.ElementTree as ET  # hardened parse
+except ImportError:
+    ET = SET
+path = sys.argv[1]
+tree = ET.parse(path)
+root = tree.getroot()
+if not root.get("viewBox"):
+    w, h = root.get("width"), root.get("height")
+    if not (w and h):
+        sys.exit("vtracer-convert: svg has neither viewBox nor width/height")
+    num = lambda s: re.match(r"[0-9.]+", s).group(0)
+    root.set("viewBox", f"0 0 {num(w)} {num(h)}")
+    SET.register_namespace("", "http://www.w3.org/2000/svg")
+    SET.ElementTree(root).write(path, xml_declaration=True, encoding="unicode")
+PYEOF

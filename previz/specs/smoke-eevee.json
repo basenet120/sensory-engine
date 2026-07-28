@@ -1,0 +1,10 @@
+{
+  "objects": [
+    { "kind": "ground", "id": "g", "color": [0.42,0.42,0.42], "scale": [20,20,1] },
+    { "kind": "box", "id": "b", "color": "red", "pos": [0,0,0.5] },
+    { "kind": "sphere", "id": "s", "color": "emissive", "pos": [1.2,0,0.5] }
+  ],
+  "camera": { "rig": "static", "focal": 35, "from": [3,-4,2.5], "target": [0.5,0,0.5] },
+  "lights": { "preset": "three_point" },
+  "render": { "engine": "eevee", "res": [320,320], "fps": 24, "frames": 2, "out": "smoke" }
+}

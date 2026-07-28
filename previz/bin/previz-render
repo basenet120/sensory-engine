@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# previz-render <spec.json> <outdir> — blockout spec -> clay mp4 + frame-0 still.
+# Finds the Blender binary, runs builder.py headless (which renders PNG frames
+# and assembles the mp4 via brew ffmpeg), then prints the artifact list.
+set -euo pipefail
+
+if [ $# -ne 2 ]; then
+  echo "usage: previz-render <spec.json> <outdir>" >&2
+  exit 2
+fi
+SPEC="$1"
+OUTDIR="$2"
+[ -f "$SPEC" ] || { echo "spec not found: $SPEC" >&2; exit 2; }
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+BUILDER="$HERE/../builder.py"
+
+BLENDER=""
+for cand in "$(command -v blender || true)" \
+            "/opt/homebrew/bin/blender" \
+            "/Applications/Blender.app/Contents/MacOS/Blender"; do
+  if [ -n "$cand" ] && [ -x "$cand" ]; then BLENDER="$cand"; break; fi
+done
+[ -n "$BLENDER" ] || { echo "blender binary not found (brew install --cask blender)" >&2; exit 3; }
+
+mkdir -p "$OUTDIR"
+"$BLENDER" -b --factory-startup --python "$BUILDER" -- "$SPEC" "$OUTDIR" \
+  | grep -v -e '^Fra:' -e '^Saved:' -e '^ Time:' || true
+
+# builder prints PREVIZ_OK on success and hard-exits 1 on failure; but the
+# grep pipeline above eats the exit code, so verify artifacts directly.
+NAME=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('render',{}).get('out','blockout'))" "$SPEC")
+MP4="$OUTDIR/$NAME.mp4"
+STILL="$OUTDIR/$NAME-f0.png"
+if [ ! -s "$MP4" ] || [ ! -s "$STILL" ]; then
+  echo "FAIL: expected artifacts missing under $OUTDIR" >&2
+  exit 1
+fi
+
+echo "artifacts:"
+echo "  $MP4"
+echo "  $STILL"
+echo "  $OUTDIR/frames/ ($(ls "$OUTDIR/frames" | grep -c '\.png$') png frames)"

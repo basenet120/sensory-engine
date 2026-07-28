@@ -1,0 +1,21 @@
+{
+  "objects": [
+    { "kind": "ground", "id": "ground", "color": [0.42, 0.42, 0.42], "scale": [40, 40, 1] },
+    { "kind": "car_block", "id": "hero_car", "color": "red", "pos": [0, 0, 0], "rot": [0, 0, 15] },
+    { "kind": "tree_cone", "id": "tree", "color": "green", "pos": [2.4, 1.6, 0] }
+  ],
+  "camera": {
+    "rig": "orbit",
+    "focal": 35,
+    "from": [6, -6, 3],
+    "target": [0.5, 0.3, 0.8]
+  },
+  "lights": { "preset": "three_point" },
+  "render": {
+    "engine": "workbench",
+    "res": [640, 360],
+    "fps": 24,
+    "frames": 48,
+    "out": "orbit"
+  }
+}

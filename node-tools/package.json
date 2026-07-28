@@ -1,0 +1,11 @@
+{
+  "name": "sensory-engine-node-tools",
+  "private": true,
+  "description": "Engine-owned Node CLI tools with pinned transitive deps (svgdom pinned to 0.1.19 to dodge the spec-strict serializer regression that crashes realfavicon).",
+  "dependencies": {
+    "realfavicon": "0.8.4"
+  },
+  "overrides": {
+    "svgdom": "0.1.19"
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG Card</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #0f1021 0%, #1c1e3a 55%, #2a1530 100%);
+    color: #ffffff;
+    position: relative;
+  }
+  .accent-bar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 14px;
+    background: #FF3B30;
+  }
+  .glow {
+    position: absolute; right: -180px; bottom: -220px;
+    width: 560px; height: 560px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,59,48,0.35) 0%, rgba(255,59,48,0) 70%);
+  }
+  .content {
+    position: absolute; left: 80px; right: 80px; top: 0; bottom: 0;
+    display: flex; flex-direction: column; justify-content: center; gap: 28px;
+  }
+  .kicker {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 26px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #FF3B30;
+  }
+  .kicker .dot { width: 16px; height: 16px; border-radius: 4px; background: #FF3B30; }
+  h1.title {
+    font-size: 84px; font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.02em; max-width: 1000px;
+  }
+  p.subtitle {
+    font-size: 34px; font-weight: 400; line-height: 1.35;
+    color: rgba(255,255,255,0.72); max-width: 920px;
+  }
+  .footer {
+    position: absolute; left: 80px; bottom: 48px;
+    font-size: 24px; font-weight: 500; color: rgba(255,255,255,0.5);
+  }
+</style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+  <div class="glow"></div>
+  <div class="content">
+    <div class="kicker"><span class="dot"></span>Sensory Engine</div>
+    <h1 class="title">{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+  </div>
+  <div class="footer">welcometobase.nyc</div>
+</body>
+</html>
